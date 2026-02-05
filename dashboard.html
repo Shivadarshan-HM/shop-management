@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Shop Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <span>🏪</span>
+                    <span>Shop Management System</span>
+                </h2>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="products">
+                        <span class="nav-icon">📦</span>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="sales">
+                        <span class="nav-icon">💳</span>
+                        <span>Sales</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="inventory">
+                        <span class="nav-icon">📋</span>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="reports">
+                        <span class="nav-icon">📈</span>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="toggle-sidebar">☰</button>
+                    <div class="header-title">
+                        <h1>Dashboard</h1>
+                        <p class="header-subtitle" id="headerDate"></p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-icon" id="themeToggle" title="Toggle Theme">🌙</button>
+                    <div class="user-profile">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 13px;">Admin</div>
+                            <button id="logoutBtn" style="background: none; border: none; color: var(--text-secondary); font-size: 12px; cursor: pointer; text-decoration: underline;">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div data-page="dashboard">
+                <!-- Stats Cards -->
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Sales Today</span>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-value" data-card="sales-today">₹0</div>
+                        <div class="card-footer">
+                            <span>Today's transactions</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Sales Month</span>
+                            <span class="card-icon">💰</span>
+                        </div>
+                        <div class="card-value" data-card="sales-month">₹0</div>
+                        <div class="card-footer">
+                            <span>This month</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Profit</span>
+                            <span class="card-icon">📈</span>
+                        </div>
+                        <div class="card-value" data-card="total-profit" style="color: #10b981;">₹0</div>
+                        <div class="card-footer">
+                            <span>Overall profit</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Products</span>
+                            <span class="card-icon">📦</span>
+                        </div>
+                        <div class="card-value" data-card="total-products">0</div>
+                        <div class="card-footer">
+                            <span>In inventory</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Low Stock Alerts</span>
+                            <span class="card-icon">⚠️</span>
+                        </div>
+                        <div class="card-value" data-card="low-stock" style="color: #f59e0b;">0</div>
+                        <div class="card-footer">
+                            <span>Need restocking</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Profit Margin</span>
+                            <span class="card-icon">%</span>
+                        </div>
+                        <div class="card-value" id="profitMargin">--</div>
+                        <div class="card-footer">
+                            <span>Current month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-title">Daily Sales (Last 7 Days)</div>
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Revenue by Category</div>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Selling & Low Stock -->
+                <div class="charts-container">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">Best Selling Items</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Units Sold</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bestSellingList">
+                                <tr>
+                                    <td colspan="3" style="text-align: center; color: var(--text-tertiary);">No data</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Best Selling Products</div>
+                        <div class="chart-container">
+                            <canvas id="bestSellingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="table-container" style="margin-bottom: 30px;">
+                    <div class="table-header">
+                        <div class="table-title">Low Stock Alerts</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Current Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockList">
+                            <tr>
+                                <td colspan="2" style="text-align: center; color: var(--text-tertiary);">No low stock items</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Page -->
+            <div data-page="products" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2 style="font-size: 24px; font-weight: 600;">Product Management</h2>
+                    <button id="addProductBtn" class="btn btn-primary">+ Add Product</button>
+                </div>
+
+                <!-- Product Form -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">Add/Edit Product</h3>
+                    <form id="productForm">
+                        <input type="hidden" id="productId">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Product Name *</label>
+                                <input type="text" id="productName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Home Appliances">Home Appliances</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Furniture">Furniture</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="brand">Brand *</label>
+                                <input type="text" id="brand" name="brand" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="costPrice">Cost Price (₹) *</label>
+                                <input type="number" id="costPrice" name="costPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sellingPrice">Selling Price (₹) *</label>
+                                <input type="number" id="sellingPrice" name="sellingPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="stock">Stock Quantity *</label>
+                                <input type="number" id="stock" name="stock" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="supplier">Supplier</label>
+                                <input type="text" id="supplier" name="supplier">
+                            </div>
+                            <div class="form-group">
+                                <label for="warranty">Warranty</label>
+                                <input type="text" id="warranty" name="warranty" placeholder="e.g., 1 Year, 2 Years">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('productForm').reset(); document.getElementById('productId').value = '';">Clear</button>
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Products List</div>
+                    </div>
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Brand</th>
+                                <th>Cost Price</th>
+                                <th>Selling Price</th>
+                                <th>Stock</th>
+                                <th>Profit/Unit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: var(--text-tertiary);">No products</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sales Page -->
+            <div data-page="sales" class="hidden">
+                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 30px;">Sales Management</h2>
+
+                <!-- Bill Creation Form -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">Create Bill / Invoice</h3>
+                    <form id="billForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productSelect">Select Product *</label>
+                                <select id="productSelect" required>
+                                    <option value="">Choose a product</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; align-items: flex-end; gap: 10px;">
+                                <button type="button" id="addItemBtn" class="btn btn-success">Add Item</button>
+                            </div>
+                        </div>
+
+                        <!-- Bill Items Table -->
+                        <div style="margin: 20px 0; overflow-x: auto;">
+                            <table style="width: 100%; margin-bottom: 20px;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--border-color);">Product</th>
+                                        <th style="text-align: right; padding: 12px; border-bottom: 1px solid var(--border-color);">Price</th>
+                                        <th style="text-align: center; padding: 12px; border-bottom: 1px solid var(--border-color);">Quantity</th>
+                                        <th style="text-align: right; padding: 12px; border-bottom: 1px solid var(--border-color);">Total</th>
+                                        <th style="text-align: center; padding: 12px; border-bottom: 1px solid var(--border-color);">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billItems"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Subtotal</label>
+                                <input type="text" id="subtotalAmount" readonly style="background-color: var(--dark-bg); cursor: not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label for="taxAmount">Tax (₹)</label>
+                                <input type="number" id="taxAmount" name="tax" step="0.01" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="discountAmount">Discount (₹)</label>
+                                <input type="number" id="discountAmount" name="discount" step="0.01" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label style="font-weight: 700; color: var(--primary-color);">Total Amount</label>
+                                <input type="text" id="totalAmount" readonly style="background-color: var(--dark-bg); cursor: not-allowed; font-size: 18px; font-weight: 700; color: var(--primary-color);">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="clearBillItems(); document.getElementById('billForm').reset();">Clear</button>
+                            <button type="submit" class="btn btn-primary">Save Sale</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sales History -->
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <div class="table-title">Sales History</div>
+                    </div>
+                    <table id="salesTable">
+                        <thead>
+                            <tr>
+                                <th>Invoice No</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Subtotal</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-tertiary);">No sales</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Page -->
+            <div data-page="inventory" class="hidden">
+                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 30px;">Inventory Management</h2>
+
+                <!-- Stock Movement Form -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">Stock In / Stock Out</h3>
+                    <form id="inventoryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inventoryProduct">Product *</label>
+                                <select id="inventoryProduct" name="productId" required>
+                                    <option value="">Select a product</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="movementType">Movement Type *</label>
+                                <select id="movementType" name="type" required>
+                                    <option value="">Select type</option>
+                                    <option value="stock_in">Stock In</option>
+                                    <option value="stock_out">Stock Out</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="movementQty">Quantity *</label>
+                                <input type="number" id="movementQty" name="quantity" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="movementNotes">Notes</label>
+                                <input type="text" id="movementNotes" name="notes" placeholder="e.g., Damaged items, Return from customer">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('inventoryForm').reset();">Clear</button>
+                            <button type="submit" class="btn btn-primary">Record Movement</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Inventory Movements -->
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <div class="table-title">Inventory Movements</div>
+                    </div>
+                    <table id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-tertiary);">No movements</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div data-page="reports" class="hidden">
+                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 20px;">Reports & Analytics</h2>
+
+                <!-- Report Filters -->
+                <div style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary active" data-report-filter="today">Today</button>
+                    <button type="button" class="btn btn-secondary" data-report-filter="week">This Week</button>
+                    <button type="button" class="btn btn-secondary" data-report-filter="month">This Month</button>
+                    <button type="button" class="btn btn-secondary" data-report-filter="year">This Year</button>
+                </div>
+
+                <!-- Report Summary -->
+                <div id="reportSummary"></div>
+
+                <!-- Charts -->
+                <div class="charts-container" style="margin-top: 30px;">
+                    <div class="chart-card">
+                        <div class="chart-title">Monthly Profit/Loss</div>
+                        <div class="chart-container">
+                            <canvas id="monthlyPLChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-title">Category-wise Profit</div>
+                        <div class="chart-container">
+                            <canvas id="categoryProfitChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div data-page="settings" class="hidden">
+                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 30px;">Settings</h2>
+
+                <!-- User Profile -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">User Profile</h3>
+                    <div id="userDisplay"></div>
+                </div>
+
+                <!-- Theme Settings -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">Theme Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Current Theme: <span id="currentTheme">Dark Mode</span></label>
+                            <button type="button" class="btn btn-secondary" id="themeToggleBtn" style="margin-top: 10px;">Toggle Theme</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px; color: var(--text-light);">Data Management</h3>
+                    <button type="button" class="btn btn-warning" onclick="downloadData();">📥 Download Data (JSON)</button>
+                    <button type="button" class="btn btn-danger" onclick="if(confirm('Are you sure? This will clear all data!')) { dataManager.clear(); location.reload(); }" style="margin-left: 10px;">🗑️ Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Auto-login with demo account on first visit if not logged in
+        if (!dataManager.getCurrentUser()) {
+            dataManager.login('admin', 'admin123');
+        }
+
+        // Initialize Shop Manager
+        let shopManager = new ShopManager();
+        shopManager.init();
+
+        // Update header date
+        document.getElementById('headerDate').textContent = new Date().toLocaleDateString('en-IN', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Theme toggle button in settings
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            shopManager.toggleTheme();
+            const isDark = !document.body.classList.contains('light-mode');
+            document.getElementById('currentTheme').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+        });
+
+        // Update theme display
+        const isDark = !document.body.classList.contains('light-mode');
+        document.getElementById('currentTheme').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+        // Set user avatar initials
+        const user = dataManager.getCurrentUser();
+        if (user) {
+            const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        // Download data function
+        function downloadData() {
+            const data = {
+                products: dataManager.getProducts(),
+                sales: dataManager.getSales(),
+                inventory: dataManager.getInventoryMovements()
+            };
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `shop-data-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        // Initialize subtotal on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('subtotalAmount').textContent = '₹0';
+            document.getElementById('totalAmount').textContent = '₹0';
+        });
+    </script>
+
+    <!-- Load all required JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

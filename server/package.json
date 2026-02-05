@@ -1,0 +1,35 @@
+{
+  "name": "shop-management-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Shop Management System - Inventory & Sales Management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node utils/seedData.js"
+  },
+  "keywords": [
+    "shop",
+    "management",
+    "inventory",
+    "sales",
+    "backend",
+    "api"
+  ],
+  "author": "Shop Management Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "dotenv": "^16.3.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "express-validator": "^7.0.0",
+    "express-async-errors": "^3.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
